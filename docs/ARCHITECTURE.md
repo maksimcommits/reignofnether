@@ -6,13 +6,13 @@
 
 | Источник | Зафиксированная конфигурация | Назначение |
 |---|---|---|
-| [build.gradle](../build.gradle), [wrapper](../gradle/wrapper/gradle-wrapper.properties) | Java 17, Gradle 7.6.5, ForgeGradle 5.1.+ | Сборка, reobfJar, профили client, server, data |
+| [build.gradle](../build.gradle), [wrapper](../gradle/wrapper/gradle-wrapper.properties) | Java 17, Gradle 7.6.5, ForgeGradle 5.1.77 | Сборка, reobfJar, профили client, server, data |
 | [mods.toml](../src/main/resources/META-INF/mods.toml) | Minecraft [1.20.1,1.21), Forge [47,), обе стороны | Сборка фактически использует 1.20.1-47.4.0. Остальные комбинации не проверены |
-| buildscript, minecraft | Librarian 1.+, Parchment 2023.09.03-1.20.1, Mixingradle 0.7.+, Mixin processor 0.8.5 | Имена, преобразование классов, refmap. См. META-INF/accesstransformer.cfg и reignofnether.mixins.json |
+| buildscript, minecraft | Librarian 1.2.0.7-dev-SNAPSHOT, Parchment 2023.09.03-1.20.1, MixinGradle 0.7.38, Mixin processor 0.8.5 | Имена, преобразование классов, refmap. См. META-INF/accesstransformer.cfg и reignofnether.mixins.json |
 | dependencies | JetBrains annotations 20.1.0, JUnit Jupiter 5.9.2 | Обе через implementation, тесты запускаются JUnit Platform |
 | relocatedEssentialPartnerModJar | Shadow 7.1.2, gg.essential:partner-mod-integration-1.20.1-forge:1.0.2 | Смена пакета, включение в JAR, второй конфиг mixin в манифесте |
 
-Репозитории Maven Forge, Sponge, Parchment, Central, CurseMaven и Essential перечислены в скрипте. Наличие репозитория или свойства dpanvil_version в gradle.properties само по себе не означает подключённую зависимость. Диапазоны плагинов снижают воспроизводимость на пустом кеше.
+Репозитории Maven Forge, Sponge, Central, CurseMaven и Essential перечислены в скрипте. Наличие репозитория или свойства dpanvil_version в gradle.properties само по себе не означает подключённую зависимость. На этапе 1 версии закреплены по фактической сборке. Артефакты Parchment доступны через Sponge. Для Librarian остаётся риск изменения SNAPSHOT. Испытания [qa/](../qa/README.md) подключают наблюдателей через MOD_CLASSES, вне src/main и игрового JAR.
 
 ## От загрузки до матча
 
