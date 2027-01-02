@@ -2,6 +2,10 @@
 
 Мод SoLegendary превращает мир Minecraft в RTS. Сущности Minecraft выполняют приказы, здания состоят из блоков, местность служит источником ресурсов и препятствий. Расширение сохраняет зависимость от мира, протокола и жизненного цикла Forge. В этапе 0 изменена только документация.
 
+## Текущая проверка
+
+Аудит слит в форк через [PR #1](https://github.com/maksimcommits/reignofnether/pull/1). На этапе 1 проверены сборка в новом каталоге и локальный клиент с выделенным сервером. Актуальные результаты и границы проверки см. в [контрольной точке](CHECKPOINT.md). Данные о ветках ниже относятся к началу аудита.
+
 ## Выбор базы
 
 Проверены [форк](https://github.com/maksimcommits/reignofnether) и [оригинал](https://github.com/SoLegendary/reignofnether). До публикации аудита git ls-remote --heads --tags вернул по 134 одинаковых пары имя/SHA, только ветки. Есть линии 1.19, 1.19.2, 1.20.1, prerelease и экспериментальные ответвления. REST /releases?per_page=100 вернул пустой список для обоих. Тегов нет. Списки [CurseForge](https://www.curseforge.com/minecraft/mc-mods/reign-of-nether-rts-in-minecraft) и [Modrinth](https://modrinth.com/mod/reign-of-nether-rts) из README недоступны через прокси (403). Последний опубликованный стабильный бинарник не установлен.

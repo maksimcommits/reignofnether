@@ -1,0 +1,19 @@
+// Extract only launch arguments for the two local Forge profiles. Never run the game in run/.
+beforeProject { project ->
+    project.tasks.withType(JavaExec).configureEach { run ->
+        if (run.name in ['runClient', 'runServer']) {
+            run.doFirst {
+                def dir = new File(project.buildDir, 'qa')
+                dir.mkdirs()
+                def spec = [
+                    java: run.executable,
+                    args: run.allJvmArgs + ['-cp', run.classpath.asPath, run.mainClass.get()] + run.args,
+                    mods: run.environment['MOD_CLASSES'],
+                    compile: project.sourceSets.main.compileClasspath.asPath
+                ]
+                new File(dir, run.name + '.json').text = groovy.json.JsonOutput.toJson(spec)
+                throw new StopExecutionException()
+            }
+        }
+    }
+}
